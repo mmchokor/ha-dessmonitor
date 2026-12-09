@@ -38,6 +38,7 @@ AGENTS.md
 
 # CLI tool config
 tools/cli/.dessmonitor_cli_config.json
+ivem5048-probe*.json
 
 # Docker development config
 tools/docker/config/*
