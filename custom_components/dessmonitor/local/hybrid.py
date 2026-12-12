@@ -876,7 +876,7 @@ def merge_cloud_and_local(
                     {
                         **point,
                         "sample_source": source_for(cloud_serial),
-                        "sample_timestamp": timestamp,
+                        "sample_timestamp": point.get("sample_timestamp", timestamp),
                     }
                     for point in cloud_points
                 ]

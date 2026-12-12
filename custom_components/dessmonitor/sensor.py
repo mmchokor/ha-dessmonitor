@@ -716,9 +716,17 @@ class DessMonitorSensor(CoordinatorEntity, SensorEntity):
                 else:
                     attrs["operating_mode"] = data_point.get("val")
 
-        for point, _ in (
+        for point, point_devcode in (
             self._matching_data_points(device_info) if devcode == 2490 else ()
         ):
+            if (
+                self._sensor_type in ("BMS State of Charge", "Load Percent")
+                and self._coerce_native_value(
+                    self._extract_transformed_value(point, point_devcode)
+                )
+                is None
+            ):
+                continue
             if "sample_source" in point:
                 attrs["reading_source"] = point["sample_source"]
                 attrs.pop("last_updated", None)

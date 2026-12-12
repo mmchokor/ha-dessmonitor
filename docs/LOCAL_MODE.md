@@ -245,9 +245,13 @@ first.
   function 03 on firmware 1.401 through tunnel 258, outer address 1 and
   Modbus unit 1. Discovery requires an exact device type/subtype match.
   Hybrid pairs with cloud devcode 2490 through the existing collector and
-  inverter address matching. BMS SOC and energy remain cloud-sourced.
-  Grid restoration, sustained production polling and SmartESS coexistence
-  remain to be verified. Only one local callback owner should use the
+  inverter address matching. The power-flow status fields come from the
+  existing `0x1104` read. On firmware 1.401, BMS SOC (`0x1132`) requires a
+  connected battery, a reported BMS pack, and an in-range percentage.
+  Load Percentage uses `0x1120`. These two reads are staggered across each
+  six-cycle interval and keep their own timestamps. Hybrid falls
+  back to the corresponding cloud reading when local data is unavailable.
+  Energy remains cloud-sourced. Only one local callback owner should use the
   collector. If cloud uploads pause, stop local polling and check for a new
   SmartESS timestamp before re-enabling local mode. Firmware determines
   whether cloud uploads resume after the callback closes.
